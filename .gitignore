@@ -1,0 +1,15 @@
+# Secrets and personal configuration
+.env
+
+# Generated at runtime
+traces/
+evals/reports/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/

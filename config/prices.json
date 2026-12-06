@@ -1,0 +1,4 @@
+{
+  "_comment": "USD per million tokens, keyed by the model name the provider reports. Fill in from each provider's pricing page. Models missing here are traced with cost_usd null.",
+  "offline-scripted": {"input_per_mtok": 0.0, "output_per_mtok": 0.0}
+}

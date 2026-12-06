@@ -1,0 +1,7 @@
+{
+  "A-1001": {"status": "delivered", "delivered_on": "2026-11-20", "total": 42.50, "items": ["Trail water bottle", "Headlamp"], "carrier": "UPS"},
+  "A-1002": {"status": "in_transit", "shipped_on": "2026-12-03", "total": 189.00, "items": ["2-person tent"], "carrier": "FedEx", "eta": "2026-12-08"},
+  "A-1003": {"status": "processing", "total": 64.99, "items": ["Rain jacket"]},
+  "A-1004": {"status": "delivered", "delivered_on": "2026-10-02", "total": 129.00, "items": ["GPS watch"], "carrier": "UPS"},
+  "A-1005": {"status": "cancelled", "total": 25.00, "items": ["Camping mug"]}
+}
