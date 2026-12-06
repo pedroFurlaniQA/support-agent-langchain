@@ -30,24 +30,18 @@ around the agent it has everything an AI engineer is expected to put there:
 > are recorded in memory; nothing is sent anywhere.
 
 ```mermaid
-flowchart LR
+flowchart TD
     U([user]) --> API[FastAPI<br/>/chat · /chat/stream]
-    API --> IG{input guard<br/>injection · card numbers}
-    IG -- blocked --> R([response])
-    IG --> AG
-    subgraph AG[LangChain agent · create_agent]
-        direction TB
-        MW[middleware<br/>PII redaction · retry · fallback<br/>call limits · human approval] --> M[(model chain<br/>Anthropic → OpenAI →<br/>OpenRouter → Ollama)]
-        M --> T[tools<br/>search_policies · get_order_status<br/>create_refund · escalate_to_human]
-        T --> M
-    end
-    T -. BM25 .-> KB[(policy passages)]
-    AG -- refund > $50 --> H{{supervisor<br/>approve / reject}}
-    H --> AG
-    AG --> OG{output guard<br/>citations exist?}
-    OG --> R
-    AG -. tokens · latency · cost .-> TR[(traces/*.jsonl<br/>+ Langfuse)]
-    EV[eval gate<br/>golden set] -. same service .-> API
+    API --> IG{input guard}
+    IG -- "injection or card number" --> B([blocked, no model call])
+    IG -- ok --> A[LangChain agent<br/>create_agent + middleware]
+    A <--> M[(model chain<br/>Anthropic · OpenAI · OpenRouter · Ollama<br/>or offline)]
+    A <--> T[tools<br/>policies · orders · refunds · escalation]
+    A -- "refund over $50" --> H{{supervisor<br/>approve or reject}}
+    H --> A
+    A --> OG{output guard<br/>citations retrieved?}
+    OG --> R([answer + citations])
+    A -. "tokens · latency · cost" .-> TR[(traces + Langfuse)]
 ```
 
 ## Contents
